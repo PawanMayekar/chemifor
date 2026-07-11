@@ -1,65 +1,457 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const reasons = [
+  {
+    title: "Engineering Chemistry",
+    body: "Applying chemical engineering principles to solve complex manufacturing challenges.",
+  },
+  {
+    title: "Independent Technical Expertise",
+    body: "Recommendations based on technical suitability and engineering principles — not product promotion.",
+  },
+  {
+    title: "Chemical Safety",
+    body: "Helping organizations improve workplace safety through better chemical selection and application.",
+  },
+  {
+    title: "Environmental Protection",
+    body: "Supporting responsible manufacturing through environmentally conscious engineering solutions.",
+  },
+  {
+    title: "Sustainable Manufacturing",
+    body: "Improving manufacturing performance while reducing environmental impact.",
+  },
+  {
+    title: "Practical Manufacturing Experience",
+    body: "Nearly three decades of practical experience across diverse engineering and manufacturing industries.",
+  },
+];
+
+const capabilities = [
+  {
+    href: "/technical-capabilities/process-design",
+    title: "Chemical Process Design & Optimization",
+    body: "Designing, evaluating and optimizing chemical processes to improve manufacturing efficiency, product quality and operational excellence.",
+  },
+  {
+    href: "/technical-capabilities/safety-ehs",
+    title: "Chemical Safety, EHS & Sustainability",
+    body: "Replacing hazardous chemicals and strengthening chemical safety, environmental protection and sustainable manufacturing practices.",
+  },
+  {
+    href: "/technical-capabilities/manufacturing",
+    title: "Chemistry for Manufacturing",
+    body: "Industrial component cleaning, surface preparation, corrosion protection, thermal management and specialized engineering applications.",
+  },
+  {
+    href: "/technical-capabilities/product-development",
+    title: "Product Development & Technical Support",
+    body: "Supporting product teams in selecting chemical technologies for improved performance and manufacturing efficiency.",
+  },
+  {
+    href: "/technical-capabilities/problem-solving",
+    title: "Chemical Challenges & Problem Solving",
+    body: "Technical evaluation, root cause analysis, troubleshooting and practical engineering solutions for chemistry-related challenges.",
+  },
+];
+
+const industries = [
+  "Automotive OEMs",
+  "Automotive Components",
+  "Electrical Equipment",
+  "Electronics Manufacturing",
+  "Consumer Appliances",
+  "Industrial Machinery",
+  "Heavy Engineering",
+  "General Manufacturing",
+];
+
+const steps = [
+  "Understand",
+  "Evaluate",
+  "Recommend",
+  "Validate",
+  "Implement",
+  "Improve",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Hero />
+      <ManufacturingChange />
+      <WhyChoose />
+      <Capabilities />
+      <Industries />
+      <HowWeWork />
+      <ClosingCta />
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative isolate min-h-[100svh] overflow-hidden bg-forest-dark text-white">
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(18,116,72,0.45),transparent_55%),radial-gradient(ellipse_at_85%_75%,rgba(180,231,23,0.18),transparent_45%),linear-gradient(160deg,#061a14_0%,#0a2e22_48%,#121212_100%)]" />
+        <div className="animate-glow-drift absolute -right-24 top-1/4 h-[28rem] w-[28rem] rounded-full bg-lime/20 blur-[100px]" />
+        <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:72px_72px]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-forest-dark to-transparent" />
+      </div>
+
+      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32 md:justify-center md:px-8 md:pb-24 md:pt-28">
+        <p className="animate-fade-up text-xs font-semibold tracking-[0.28em] text-lime uppercase md:text-sm">
+          CHEMIFOR
+        </p>
+        <div className="animate-line-draw mt-4 h-px w-24 bg-lime/80" />
+
+        <h1 className="animate-fade-up-delay-1 mt-8 max-w-4xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          Applied Chemistry
+          <span className="block text-white/90">&amp; Engineering</span>
+        </h1>
+
+        <p className="animate-fade-up-delay-2 mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+          For Chemical Safety · Environmental Protection · Sustainability ·
+          Process Excellence
+        </p>
+
+        <p className="animate-fade-up-delay-2 mt-4 max-w-xl text-sm leading-relaxed text-white/50 md:text-base">
+          Helping engineering and manufacturing organizations improve chemical
+          safety, environmental protection, sustainability and manufacturing
+          performance through independent technical expertise and practical
+          engineering solutions.
+        </p>
+
+        <div className="animate-fade-up-delay-3 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Link
+            href="/technical-capabilities"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          >
+            Explore Technical Capabilities
+            <ArrowIcon />
+          </Link>
+          <Link
+            href="/lets-connect"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-lime hover:text-lime"
+          >
+            Let&apos;s Connect
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ManufacturingChange() {
+  return (
+    <section className="relative overflow-hidden bg-cream py-20 md:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-8">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.22em] text-forest uppercase">
+            The Shift
+          </p>
+          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+            Manufacturing is changing.{" "}
+            <span className="text-forest">Chemistry must change too.</span>
+          </h2>
+          <div className="mt-8 space-y-5 text-base leading-relaxed text-ink/70">
+            <p>
+              Modern manufacturing is no longer measured only by productivity and
+              product quality. Today&apos;s industries are expected to improve
+              chemical safety, protect the environment, reduce operational risks,
+              comply with evolving regulations and achieve sustainable
+              manufacturing without compromising operational efficiency.
+            </p>
+            <p>
+              Industrial process chemicals influence almost every stage of
+              manufacturing—from component cleaning and surface preparation to
+              thermal management, corrosion protection, assembly and maintenance.
+              Yet many manufacturing processes continue to rely on traditional
+              chemical practices rather than engineering evaluation.
+            </p>
+            <p className="font-medium text-ink">
+              At CHEMIFOR, we believe better chemistry decisions lead to better
+              manufacturing outcomes.
+            </p>
+          </div>
+          <Link
+            href="/who-we-are"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-ink"
+          >
+            Know More About CHEMIFOR
+            <ArrowIcon />
+          </Link>
+        </div>
+
+        <div className="relative min-h-[22rem] overflow-hidden rounded-[2rem] bg-forest-deep md:min-h-[28rem]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(180,231,23,0.35),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(18,116,72,0.8),transparent_50%),linear-gradient(145deg,#0a2e22,#121212)]" />
+          <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_center,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:28px_28px]" />
+          <div className="absolute inset-6 flex flex-col justify-end rounded-[1.5rem] border border-white/10 p-6 md:inset-8 md:p-8">
+            <p className="text-xs tracking-[0.2em] text-lime uppercase">
+              Engineering Lens
+            </p>
+            <p className="mt-3 max-w-xs text-2xl font-semibold text-white md:text-3xl">
+              From traditional practice to engineered chemistry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyChoose() {
+  return (
+    <section className="bg-forest-deep py-20 text-white md:py-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.22em] text-lime uppercase">
+            Why CHEMIFOR
+          </p>
+          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            Why engineering &amp; manufacturing companies choose CHEMIFOR
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-white/65">
+            Every engineering and manufacturing organization faces unique
+            technical challenges. CHEMIFOR combines engineering knowledge,
+            chemical expertise and practical manufacturing experience to develop
+            technically sound, safer and more sustainable solutions.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((item, index) => (
+            <div
+              key={item.title}
+              className="bg-forest-deep p-7 transition-colors hover:bg-forest md:p-8"
+            >
+              <span className="text-xs font-semibold tracking-[0.18em] text-lime/80">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/60">
+                {item.body}
+              </p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+
+        <div className="mt-10">
+          <Link
+            href="/why-chemifor"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02]"
+          >
+            Why CHEMIFOR
+            <ArrowIcon />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Capabilities() {
+  return (
+    <section className="bg-cream py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.22em] text-forest uppercase">
+              Technical Capabilities
+            </p>
+            <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+              Engineering expertise across the complete lifecycle of industrial
+              process chemicals.
+            </h2>
+          </div>
+          <Link
+            href="/technical-capabilities"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-forest hover:text-ink"
+          >
+            Explore All Technical Capabilities
+            <ArrowIcon />
+          </Link>
+        </div>
+
+        <div className="mt-14 divide-y divide-ink/10 border-y border-ink/10">
+          {capabilities.map((item, index) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group grid gap-4 py-8 transition-colors md:grid-cols-[4rem_1fr_auto] md:items-start md:gap-8"
+            >
+              <span className="text-sm font-semibold tracking-[0.14em] text-forest/70">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="text-xl font-semibold text-ink transition-colors group-hover:text-forest md:text-2xl">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/60 md:text-base">
+                  {item.body}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-forest transition-transform group-hover:translate-x-1">
+                Learn More
+                <ArrowIcon />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Industries() {
+  return (
+    <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+      <div
+        className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-forest/40 blur-[90px]"
+        aria-hidden
+      />
+      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.22em] text-lime uppercase">
+            Industries We Serve
+          </p>
+          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            Where industrial process chemicals shape performance
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-white/60">
+            CHEMIFOR supports engineering and manufacturing organizations where
+            industrial process chemicals play a critical role in manufacturing
+            performance, product quality, equipment reliability, chemical safety
+            and sustainability.
+          </p>
+        </div>
+
+        <ul className="mt-12 flex flex-wrap gap-3">
+          {industries.map((industry) => (
+            <li key={industry}>
+              <span className="inline-flex rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/80 transition-colors hover:border-lime hover:text-lime">
+                {industry}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          href="/industries"
+          className="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02]"
+        >
+          Explore Industries
+          <ArrowIcon />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function HowWeWork() {
+  return (
+    <section className="bg-cream py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.22em] text-forest uppercase">
+            How We Work
+          </p>
+          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+            Our technical approach
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-ink/65">
+            Every manufacturing challenge is different. Our engineering approach
+            ensures that every recommendation is based on technical evaluation,
+            practical implementation and long-term operational value.
+          </p>
+        </div>
+
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {steps.map((step, index) => (
+            <li
+              key={step}
+              className="relative rounded-[1.25rem] border border-ink/10 bg-white px-5 py-6"
+            >
+              <span className="text-xs font-semibold tracking-[0.16em] text-forest">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="mt-3 text-lg font-semibold text-ink">{step}</p>
+              {index < steps.length - 1 && (
+                <span
+                  className="pointer-events-none absolute top-1/2 -right-3 hidden h-px w-6 bg-forest/30 lg:block"
+                  aria-hidden
+                />
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <Link
+          href="/why-chemifor"
+          className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-ink"
+        >
+          Learn About Our Approach
+          <ArrowIcon />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function ClosingCta() {
+  return (
+    <section className="relative overflow-hidden bg-forest-deep py-24 text-white md:py-32">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(180,231,23,0.22),transparent_50%),radial-gradient(ellipse_at_20%_90%,rgba(18,116,72,0.55),transparent_45%)]"
+        aria-hidden
+      />
+      <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <p className="text-xs font-semibold tracking-[0.22em] text-lime uppercase">
+          Let&apos;s Connect
+        </p>
+        <h2 className="mt-5 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-5xl">
+          Let&apos;s build better manufacturing together
+        </h2>
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/65">
+          Whether your organization is evaluating safer alternatives to hazardous
+          chemicals, improving manufacturing processes, developing new products
+          or enhancing chemical safety and sustainability, CHEMIFOR would be
+          pleased to understand your technical challenges and explore practical
+          engineering solutions.
+        </p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/lets-connect"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02]"
+          >
+            Schedule a Technical Discussion
+            <ArrowIcon />
+          </Link>
+          <Link
+            href="/lets-connect"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-lime hover:text-lime"
+          >
+            Let&apos;s Connect
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden>
+      <path
+        d="M3 8h10M9 4l4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
