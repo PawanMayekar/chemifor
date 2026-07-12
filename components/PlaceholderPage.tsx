@@ -12,7 +12,7 @@ export default function PlaceholderPage({
   return (
     <section className="relative isolate overflow-hidden bg-forest-dark pt-32 pb-24 text-white">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(180,231,23,0.18),transparent_45%),radial-gradient(ellipse_at_10%_80%,rgba(18,116,72,0.4),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(123,162,42,0.18),transparent_45%),radial-gradient(ellipse_at_50%_40%,rgba(27,148,183,0.15),transparent_45%),radial-gradient(ellipse_at_10%_80%,rgba(7,43,77,0.55),transparent_50%)]"
         aria-hidden
       />
       <div className="relative mx-auto max-w-3xl px-5 md:px-8">

@@ -53,20 +53,28 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const solid = scrolled || open;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "bg-forest-dark/95 text-white shadow-[0_1px_0_rgba(180,231,23,0.12)] backdrop-blur-md"
-          : "bg-transparent text-white"
+        solid
+          ? "bg-navy-dark/95 text-white shadow-[0_1px_0_rgba(123,162,42,0.18)] backdrop-blur-md"
+          : "bg-transparent text-navy"
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
         <Link href="/" className="group relative z-10 flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-ink transition-transform duration-300 group-hover:scale-105">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-white transition-transform duration-300 group-hover:scale-105">
             <span className="text-sm font-bold tracking-tight">C</span>
           </span>
-          <span className="text-lg font-semibold tracking-[0.08em]">CHEMIFOR</span>
+          <span
+            className={`text-lg font-semibold tracking-[0.08em] transition-colors ${
+              solid ? "text-white" : "text-navy"
+            }`}
+          >
+            CHEMIFOR
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
@@ -83,7 +91,9 @@ export default function Header() {
                   className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm transition-colors ${
                     isActive(link.href)
                       ? "text-lime"
-                      : "text-white/80 hover:text-white"
+                      : solid
+                        ? "text-white/80 hover:text-white"
+                        : "text-navy/75 hover:text-navy"
                   }`}
                 >
                   {link.label}
@@ -111,7 +121,7 @@ export default function Header() {
                       : "invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="rounded-2xl border border-white/10 bg-forest-dark/98 p-2 shadow-2xl backdrop-blur-md">
+                  <div className="rounded-2xl border border-white/10 bg-navy-dark/98 p-2 shadow-2xl backdrop-blur-md">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
@@ -131,7 +141,9 @@ export default function Header() {
                 className={`rounded-full px-3 py-2 text-sm transition-colors ${
                   isActive(link.href)
                     ? "text-lime"
-                    : "text-white/80 hover:text-white"
+                    : solid
+                      ? "text-white/80 hover:text-white"
+                      : "text-navy/75 hover:text-navy"
                 }`}
               >
                 {link.label}
@@ -143,7 +155,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/lets-connect"
-            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98] sm:inline-flex"
           >
             Let&apos;s Connect
             <ArrowIcon />
@@ -151,26 +163,28 @@ export default function Header() {
 
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/15 lg:hidden"
+            className={`grid h-10 w-10 place-items-center rounded-full border transition-colors lg:hidden ${
+              solid ? "border-white/15" : "border-navy/20"
+            }`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
             <span className="relative block h-3.5 w-4">
               <span
-                className={`absolute left-0 top-0 h-0.5 w-full bg-white transition-transform ${
-                  open ? "translate-y-1.5 rotate-45" : ""
-                }`}
+                className={`absolute left-0 top-0 h-0.5 w-full transition-transform ${
+                  solid ? "bg-white" : "bg-navy"
+                } ${open ? "translate-y-1.5 rotate-45" : ""}`}
               />
               <span
-                className={`absolute left-0 top-1.5 h-0.5 w-full bg-white transition-opacity ${
-                  open ? "opacity-0" : ""
-                }`}
+                className={`absolute left-0 top-1.5 h-0.5 w-full transition-opacity ${
+                  solid ? "bg-white" : "bg-navy"
+                } ${open ? "opacity-0" : ""}`}
               />
               <span
-                className={`absolute left-0 top-3 h-0.5 w-full bg-white transition-transform ${
-                  open ? "-translate-y-1.5 -rotate-45" : ""
-                }`}
+                className={`absolute left-0 top-3 h-0.5 w-full transition-transform ${
+                  solid ? "bg-white" : "bg-navy"
+                } ${open ? "-translate-y-1.5 -rotate-45" : ""}`}
               />
             </span>
           </button>
@@ -178,7 +192,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`border-t border-white/10 bg-forest-dark lg:hidden ${
+        className={`border-t border-white/10 bg-navy-dark lg:hidden ${
           open ? "block" : "hidden"
         }`}
       >
@@ -206,7 +220,7 @@ export default function Header() {
           ))}
           <Link
             href="/lets-connect"
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink"
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-white"
           >
             Let&apos;s Connect
             <ArrowIcon />

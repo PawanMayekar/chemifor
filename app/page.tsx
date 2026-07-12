@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const reasons = [
@@ -91,57 +92,72 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-forest-dark text-white">
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(18,116,72,0.45),transparent_55%),radial-gradient(ellipse_at_85%_75%,rgba(180,231,23,0.18),transparent_45%),linear-gradient(160deg,#061a14_0%,#0a2e22_48%,#121212_100%)]" />
-        <div className="animate-glow-drift absolute -right-24 top-1/4 h-[28rem] w-[28rem] rounded-full bg-lime/20 blur-[100px]" />
-        <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:72px_72px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-forest-dark to-transparent" />
+    <section className="relative isolate min-h-[92svh] overflow-hidden bg-navy-dark">
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-banner.jpeg"
+          alt="Industrial manufacturing, engineering systems and sustainable chemistry"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[12%_center] sm:object-[18%_center] lg:object-center"
+        />
       </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32 md:justify-center md:px-8 md:pb-24 md:pt-28">
-        <p className="animate-fade-up text-xs font-semibold tracking-[0.28em] text-lime uppercase md:text-sm">
-          CHEMIFOR
-        </p>
-        <div className="animate-line-draw mt-4 h-px w-24 bg-lime/80" />
+      <div className="relative mx-auto flex min-h-[92svh] w-full max-w-[90rem] flex-col justify-end md:flex-row md:items-center md:justify-end">
+        {/* Keeps industrial left side open on desktop */}
+        <div className="hidden flex-1 md:block" aria-hidden />
 
-        <h1 className="animate-fade-up-delay-1 mt-8 max-w-4xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-          Applied Chemistry
-          <span className="block text-white/90">&amp; Engineering</span>
-        </h1>
-
-        <p className="animate-fade-up-delay-2 mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-          For Chemical Safety · Environmental Protection · Sustainability ·
-          Process Excellence
-        </p>
-
-        <p className="animate-fade-up-delay-2 mt-4 max-w-xl text-sm leading-relaxed text-white/50 md:text-base">
-          Helping engineering and manufacturing organizations improve chemical
-          safety, environmental protection, sustainability and manufacturing
-          performance through independent technical expertise and practical
-          engineering solutions.
-        </p>
-
-        <div className="animate-fade-up-delay-3 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link
-            href="/technical-capabilities"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
-          >
-            Explore Technical Capabilities
-            <ArrowIcon />
-          </Link>
-          <Link
-            href="/lets-connect"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-lime hover:text-lime"
-          >
-            Let&apos;s Connect
-          </Link>
+        <div className="w-full bg-white/95 px-6 pt-12 pb-14 backdrop-blur-[3px] sm:px-10 md:w-[min(38rem,50%)] md:bg-transparent md:px-8 md:pt-28 md:pb-24 md:backdrop-blur-none lg:w-[min(42rem,46%)] lg:pr-12 xl:pr-16">
+          <HeroCopy />
         </div>
       </div>
     </section>
+  );
+}
+
+function HeroCopy() {
+  return (
+    <div className="flex max-w-xl flex-col items-start text-left">
+      <p className="animate-fade-up text-xs font-semibold tracking-[0.28em] text-lime uppercase md:text-sm">
+        CHEMIFOR
+      </p>
+
+      <h1 className="animate-fade-up-delay-1 mt-5 text-4xl leading-[1.08] font-semibold tracking-tight text-navy sm:text-5xl lg:text-6xl">
+        Applied Chemistry
+        <br className="hidden sm:block" />
+        <span className="sm:hidden"> </span>
+        &amp; Engineering
+      </h1>
+
+      <p className="animate-fade-up-delay-2 mt-6 text-base leading-relaxed text-navy/75 sm:text-lg">
+        For Chemical Safety · Environmental Protection · Sustainability · Process
+        Excellence
+      </p>
+
+      <p className="animate-fade-up-delay-2 mt-4 max-w-lg text-sm leading-relaxed text-steel sm:text-base">
+        Helping engineering and manufacturing organizations improve chemical
+        safety, environmental protection, sustainability and manufacturing
+        performance through independent technical expertise and practical
+        engineering solutions.
+      </p>
+
+      <div className="animate-fade-up-delay-3 mt-10 flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+        <Link
+          href="/technical-capabilities"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime px-7 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98] sm:text-[0.95rem]"
+        >
+          Explore Technical Capabilities
+          <ArrowIcon />
+        </Link>
+        <Link
+          href="/lets-connect"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-navy/15 bg-white px-7 text-sm font-semibold text-navy transition-colors hover:border-lime hover:text-lime sm:text-[0.95rem]"
+        >
+          Let&apos;s Connect
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -187,7 +203,7 @@ function ManufacturingChange() {
         </div>
 
         <div className="relative min-h-[22rem] overflow-hidden rounded-[2rem] bg-forest-deep md:min-h-[28rem]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(180,231,23,0.35),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(18,116,72,0.8),transparent_50%),linear-gradient(145deg,#0a2e22,#121212)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(123,162,42,0.35),transparent_40%),radial-gradient(circle_at_70%_60%,rgba(27,148,183,0.25),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(7,43,77,0.9),transparent_50%),linear-gradient(145deg,#072b4d,#021421)]" />
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_center,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:28px_28px]" />
           <div className="absolute inset-6 flex flex-col justify-end rounded-[1.5rem] border border-white/10 p-6 md:inset-8 md:p-8">
             <p className="text-xs tracking-[0.2em] text-lime uppercase">
@@ -226,7 +242,7 @@ function WhyChoose() {
           {reasons.map((item, index) => (
             <div
               key={item.title}
-              className="bg-forest-deep p-7 transition-colors hover:bg-forest md:p-8"
+              className="bg-forest-deep p-7 transition-colors hover:bg-navy-mid md:p-8"
             >
               <span className="text-xs font-semibold tracking-[0.18em] text-lime/80">
                 {String(index + 1).padStart(2, "0")}
@@ -405,7 +421,7 @@ function ClosingCta() {
   return (
     <section className="relative overflow-hidden bg-forest-deep py-24 text-white md:py-32">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(180,231,23,0.22),transparent_50%),radial-gradient(ellipse_at_20%_90%,rgba(18,116,72,0.55),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(123,162,42,0.22),transparent_50%),radial-gradient(ellipse_at_30%_50%,rgba(27,148,183,0.18),transparent_45%),radial-gradient(ellipse_at_20%_90%,rgba(7,43,77,0.7),transparent_45%)]"
         aria-hidden
       />
       <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
