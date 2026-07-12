@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syne } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ScrollContext from "@/components/ScrollContext";
 import "./globals.css";
 
 const syne = Syne({
@@ -27,9 +28,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ScrollContext>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ScrollContext>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RevealOnScroll from "@/components/RevealOnScroll";
 
 const reasons = [
   {
@@ -80,12 +81,24 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ManufacturingChange />
-      <WhyChoose />
-      <Capabilities />
-      <Industries />
-      <HowWeWork />
-      <ClosingCta />
+      <RevealOnScroll>
+        <ManufacturingChange />
+      </RevealOnScroll>
+      <RevealOnScroll delay={60}>
+        <WhyChoose />
+      </RevealOnScroll>
+      <RevealOnScroll delay={40}>
+        <Capabilities />
+      </RevealOnScroll>
+      <RevealOnScroll delay={60}>
+        <Industries />
+      </RevealOnScroll>
+      <RevealOnScroll delay={40}>
+        <HowWeWork />
+      </RevealOnScroll>
+      <RevealOnScroll delay={60}>
+        <ClosingCta />
+      </RevealOnScroll>
     </>
   );
 }
@@ -99,6 +112,7 @@ function Hero() {
           alt="Industrial manufacturing, engineering systems and sustainable chemistry"
           fill
           priority
+          quality={70}
           sizes="100vw"
           className="object-cover object-[12%_center] sm:object-[18%_center] lg:object-center"
         />
@@ -108,7 +122,7 @@ function Hero() {
         {/* Keeps industrial left side open on desktop */}
         <div className="hidden flex-1 md:block" aria-hidden />
 
-        <div className="w-full bg-white/95 px-6 pt-12 pb-14 backdrop-blur-[3px] sm:px-10 md:w-[min(38rem,50%)] md:bg-transparent md:px-8 md:pt-28 md:pb-24 md:backdrop-blur-none lg:w-[min(42rem,46%)] lg:pr-12 xl:pr-16">
+        <div className="w-full bg-white px-6 pt-12 pb-14 sm:px-10 md:w-[min(38rem,50%)] md:bg-transparent md:px-8 md:pt-28 md:pb-24 lg:w-[min(42rem,46%)] lg:pr-12 xl:pr-16">
           <HeroCopy />
         </div>
       </div>
@@ -326,7 +340,7 @@ function Industries() {
   return (
     <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
       <div
-        className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-forest/40 blur-[90px]"
+        className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-forest/25 blur-3xl"
         aria-hidden
       />
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">

@@ -39,8 +39,21 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let ticking = false;
+
+    const update = () => {
+      setScrolled(window.scrollY > 24);
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -59,7 +72,7 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solid
-          ? "bg-navy-dark/95 text-white shadow-[0_1px_0_rgba(123,162,42,0.18)] backdrop-blur-md"
+          ? "bg-navy-dark text-white shadow-[0_1px_0_rgba(123,162,42,0.18)]"
           : "bg-transparent text-navy"
       }`}
     >
@@ -121,7 +134,7 @@ export default function Header() {
                       : "invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="rounded-2xl border border-white/10 bg-navy-dark/98 p-2 shadow-2xl backdrop-blur-md">
+                  <div className="rounded-2xl border border-white/10 bg-navy-dark p-2 shadow-2xl">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
