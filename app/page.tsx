@@ -133,11 +133,11 @@ function Hero() {
 function HeroCopy() {
   return (
     <div className="flex max-w-xl flex-col items-start text-left">
-      <p className="animate-fade-up text-xs font-semibold tracking-[0.28em] text-lime uppercase md:text-sm">
+      <p className="animate-fade-up font-display text-xs font-semibold tracking-[0.18em] text-lime uppercase md:text-sm">
         CHEMIFOR
       </p>
 
-      <h1 className="animate-fade-up-delay-1 mt-5 text-4xl leading-[1.08] font-semibold tracking-tight text-navy sm:text-5xl lg:text-6xl">
+      <h1 className="animate-fade-up-delay-1 mt-5 font-display text-4xl leading-[1.12] font-medium tracking-tight text-navy sm:text-5xl lg:text-6xl">
         Applied Chemistry
         <br className="hidden sm:block" />
         <span className="sm:hidden"> </span>

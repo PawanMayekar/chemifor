@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Syne } from "next/font/google";
+import { Fraunces, Source_Sans_3 } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollContext from "@/components/ScrollContext";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,7 +32,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col font-sans">
         <ScrollContext>
           <Header />

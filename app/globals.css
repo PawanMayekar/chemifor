@@ -38,7 +38,8 @@
   --color-ink: var(--ink);
   --color-steel: var(--steel);
   --color-muted: var(--muted);
-  --font-sans: var(--font-syne);
+  --font-sans: var(--font-source);
+  --font-display: var(--font-fraunces);
 }
 
 html {
@@ -48,7 +49,15 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-optical-sizing: auto;
 }
 
 ::selection {

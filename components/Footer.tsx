@@ -18,7 +18,7 @@ export default function Footer() {
             <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-ink">
               <span className="text-sm font-bold">C</span>
             </span>
-            <span className="text-lg font-semibold tracking-[0.08em]">CHEMIFOR</span>
+            <span className="font-display text-lg font-medium tracking-[0.06em]">CHEMIFOR</span>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
             Applied Chemistry &amp; Engineering for Modern Manufacturing

@@ -82,7 +82,7 @@ export default function Header() {
             <span className="text-sm font-bold tracking-tight">C</span>
           </span>
           <span
-            className={`text-lg font-semibold tracking-[0.08em] transition-colors ${
+            className={`font-display text-lg font-medium tracking-[0.06em] transition-colors ${
               solid ? "text-white" : "text-navy"
             }`}
           >
