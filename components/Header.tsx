@@ -5,11 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/who-we-are", label: "Who We Are" },
+  { href: "/", label: "Home", code: "01" },
+  { href: "/who-we-are", label: "Who We Are", code: "02" },
   {
     href: "/technical-capabilities",
     label: "Technical Capabilities",
+    code: "03",
     children: [
       { href: "/technical-capabilities/process-design", label: "Process Design & Optimization" },
       { href: "/technical-capabilities/safety-ehs", label: "Safety, EHS & Sustainability" },
@@ -18,10 +19,11 @@ const navLinks = [
       { href: "/technical-capabilities/problem-solving", label: "Challenges & Problem Solving" },
     ],
   },
-  { href: "/industries", label: "Industries" },
+  { href: "/industries", label: "Industries", code: "04" },
   {
     href: "/knowledge-centre",
     label: "Knowledge Centre",
+    code: "05",
     children: [
       { href: "/knowledge-centre/articles", label: "Technical Articles" },
       { href: "/knowledge-centre/guides", label: "Technical Guides" },
@@ -29,7 +31,7 @@ const navLinks = [
       { href: "/knowledge-centre/tools", label: "Engineering Tools" },
     ],
   },
-  { href: "/why-chemifor", label: "Why CHEMIFOR" },
+  { href: "/why-chemifor", label: "Why CHEMIFOR", code: "06" },
 ];
 
 export default function Header() {
@@ -70,27 +72,23 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid
-          ? "bg-navy-dark text-white shadow-[0_1px_0_rgba(123,162,42,0.18)]"
-          : "bg-transparent text-navy"
+          ? "border-b border-white/10 bg-navy-obsidian/90 text-white backdrop-blur-md"
+          : "border-b border-white/10 bg-transparent text-white"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href="/" className="group relative z-10 flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-white transition-transform duration-300 group-hover:scale-105">
-            <span className="text-sm font-bold tracking-tight">C</span>
+      <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-4 px-5 md:px-8">
+        <Link href="/" className="group relative z-10 flex items-center gap-3">
+          <span className="grid h-8 w-8 place-items-center border border-safety-lime/40 bg-safety-lime text-navy-obsidian transition-shadow group-hover:shadow-[0_0_16px_rgba(123,162,42,0.45)]">
+            <span className="font-mono text-xs font-bold tracking-tight">C</span>
           </span>
-          <span
-            className={`font-display text-lg font-medium tracking-[0.06em] transition-colors ${
-              solid ? "text-white" : "text-navy"
-            }`}
-          >
+          <span className="text-sm font-semibold tracking-[0.12em] text-white">
             CHEMIFOR
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((link) =>
             link.children ? (
               <div
@@ -101,18 +99,17 @@ export default function Header() {
               >
                 <Link
                   href={link.href}
-                  className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm transition-colors ${
+                  className={`flex items-center gap-1.5 px-3 py-2 font-mono text-[0.7rem] tracking-[0.08em] uppercase transition-colors ${
                     isActive(link.href)
-                      ? "text-lime"
-                      : solid
-                        ? "text-white/80 hover:text-white"
-                        : "text-navy/75 hover:text-navy"
+                      ? "text-safety-lime"
+                      : "text-white/65 hover:text-white"
                   }`}
                 >
+                  <span className="text-white/30">{link.code}</span>
                   {link.label}
                   <svg
                     viewBox="0 0 12 12"
-                    className={`h-3 w-3 transition-transform ${
+                    className={`h-2.5 w-2.5 transition-transform ${
                       openDropdown === link.href ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -128,19 +125,22 @@ export default function Header() {
                   </svg>
                 </Link>
                 <div
-                  className={`absolute left-0 top-full min-w-64 pt-2 transition-all ${
+                  className={`absolute left-0 top-full min-w-64 pt-1 transition-all ${
                     openDropdown === link.href
                       ? "visible translate-y-0 opacity-100"
                       : "invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="rounded-2xl border border-white/10 bg-navy-dark p-2 shadow-2xl">
-                    {link.children.map((child) => (
+                  <div className="rounded-module border border-white/10 bg-navy-instrument p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                    {link.children.map((child, i) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block rounded-xl px-3 py-2.5 text-sm text-white/75 transition-colors hover:bg-white/5 hover:text-lime"
+                        className="flex items-center gap-2 rounded-module px-3 py-2.5 font-mono text-[0.7rem] tracking-wide text-white/65 transition-colors hover:bg-white/5 hover:text-safety-lime"
                       >
+                        <span className="text-blueprint/70">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                         {child.label}
                       </Link>
                     ))}
@@ -151,14 +151,13 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-3 py-2 text-sm transition-colors ${
+                className={`flex items-center gap-1.5 px-3 py-2 font-mono text-[0.7rem] tracking-[0.08em] uppercase transition-colors ${
                   isActive(link.href)
-                    ? "text-lime"
-                    : solid
-                      ? "text-white/80 hover:text-white"
-                      : "text-navy/75 hover:text-navy"
+                    ? "text-safety-lime"
+                    : "text-white/65 hover:text-white"
                 }`}
               >
+                <span className="text-white/30">{link.code}</span>
                 {link.label}
               </Link>
             )
@@ -168,7 +167,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/lets-connect"
-            className="hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98] sm:inline-flex"
+            className="btn-trigger btn-trigger-primary hidden sm:inline-flex"
           >
             Let&apos;s Connect
             <ArrowIcon />
@@ -176,28 +175,26 @@ export default function Header() {
 
           <button
             type="button"
-            className={`grid h-10 w-10 place-items-center rounded-full border transition-colors lg:hidden ${
-              solid ? "border-white/15" : "border-navy/20"
-            }`}
+            className="grid h-9 w-9 place-items-center border border-white/20 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
             <span className="relative block h-3.5 w-4">
               <span
-                className={`absolute left-0 top-0 h-0.5 w-full transition-transform ${
-                  solid ? "bg-white" : "bg-navy"
-                } ${open ? "translate-y-1.5 rotate-45" : ""}`}
+                className={`absolute top-0 left-0 h-px w-full bg-white transition-transform ${
+                  open ? "translate-y-1.5 rotate-45" : ""
+                }`}
               />
               <span
-                className={`absolute left-0 top-1.5 h-0.5 w-full transition-opacity ${
-                  solid ? "bg-white" : "bg-navy"
-                } ${open ? "opacity-0" : ""}`}
+                className={`absolute top-1.5 left-0 h-px w-full bg-white transition-opacity ${
+                  open ? "opacity-0" : ""
+                }`}
               />
               <span
-                className={`absolute left-0 top-3 h-0.5 w-full transition-transform ${
-                  solid ? "bg-white" : "bg-navy"
-                } ${open ? "-translate-y-1.5 -rotate-45" : ""}`}
+                className={`absolute top-3 left-0 h-px w-full bg-white transition-transform ${
+                  open ? "-translate-y-1.5 -rotate-45" : ""
+                }`}
               />
             </span>
           </button>
@@ -205,27 +202,31 @@ export default function Header() {
       </div>
 
       <div
-        className={`border-t border-white/10 bg-navy-dark lg:hidden ${
+        className={`border-t border-white/10 bg-navy-obsidian xl:hidden ${
           open ? "block" : "hidden"
         }`}
       >
-        <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
+        <nav className="mx-auto flex max-w-[90rem] flex-col gap-0.5 px-5 py-4">
           {navLinks.map((link) => (
             <div key={link.href}>
               <Link
                 href={link.href}
-                className={`block rounded-xl px-3 py-3 text-base ${
-                  isActive(link.href) ? "text-lime" : "text-white/85"
+                className={`flex items-center gap-2 px-3 py-3 font-mono text-xs tracking-[0.1em] uppercase ${
+                  isActive(link.href) ? "text-safety-lime" : "text-white/85"
                 }`}
               >
+                <span className="text-white/30">{link.code}</span>
                 {link.label}
               </Link>
-              {link.children?.map((child) => (
+              {link.children?.map((child, i) => (
                 <Link
                   key={child.href}
                   href={child.href}
-                  className="ml-3 block rounded-xl px-3 py-2 text-sm text-white/55 hover:text-lime"
+                  className="ml-6 flex items-center gap-2 px-3 py-2 font-mono text-[0.7rem] text-white/50 hover:text-safety-lime"
                 >
+                  <span className="text-blueprint/60">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   {child.label}
                 </Link>
               ))}
@@ -233,7 +234,7 @@ export default function Header() {
           ))}
           <Link
             href="/lets-connect"
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-white"
+            className="btn-trigger btn-trigger-primary mt-3 w-full"
           >
             Let&apos;s Connect
             <ArrowIcon />
@@ -246,7 +247,7 @@ export default function Header() {
 
 function ArrowIcon() {
   return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden>
+    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" aria-hidden>
       <path
         d="M3 8h10M9 4l4 4-4 4"
         stroke="currentColor"

@@ -19,27 +19,47 @@ export default function RevealOnScroll({
     const node = ref.current;
     if (!node) return;
 
+    const show = () => {
+      node.classList.add("is-visible");
+      node.classList.remove("reveal-pending");
+    };
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReducedMotion) {
-      node.classList.add("is-visible");
+      show();
       return;
     }
+
+    node.classList.add("reveal-pending");
+
+    const fallback = window.setTimeout(show, 400);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          node.classList.add("is-visible");
+          show();
+          window.clearTimeout(fallback);
           observer.unobserve(node);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+      { threshold: 0, rootMargin: "40px 0px 40px 0px" },
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      show();
+      window.clearTimeout(fallback);
+    }
+
+    return () => {
+      window.clearTimeout(fallback);
+      observer.disconnect();
+    };
   }, []);
 
   return (
