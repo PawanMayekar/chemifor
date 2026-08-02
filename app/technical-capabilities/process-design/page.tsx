@@ -1,10 +1,12 @@
-import PlaceholderPage from "@/components/PlaceholderPage";
+import CapabilityPage from "@/components/CapabilityPage";
+import { processDesign } from "@/lib/capabilities/content";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Chemical Process Design & Optimization",
+  description: processDesign.intro[0],
 };
 
 export default function Page() {
-  return <PlaceholderPage title="Chemical Process Design & Optimization" />;
+  return <CapabilityPage content={processDesign} />;
 }

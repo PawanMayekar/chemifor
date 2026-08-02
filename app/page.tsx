@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import HeroSlideshow from "@/components/HeroSlideshow";
 import ProcessPipeline from "@/components/ProcessPipeline";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
@@ -82,7 +82,7 @@ const industries = [
 export default function Home() {
   return (
     <>
-      <Hero />
+      <HeroSlideshow />
       <RevealOnScroll>
         <ManufacturingChange />
       </RevealOnScroll>
@@ -98,99 +98,6 @@ export default function Home() {
         <ClosingCta />
       </RevealOnScroll>
     </>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-navy-obsidian">
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-banner.jpeg"
-          alt="Industrial manufacturing, engineering systems and sustainable chemistry"
-          fill
-          priority
-          quality={75}
-          sizes="100vw"
-          className="object-cover object-[12%_center] brightness-[0.72] contrast-[1.08] sm:object-[18%_center] lg:object-center"
-        />
-        <div
-          className="absolute inset-0 bg-[linear-gradient(255deg,rgba(1,10,16,0.25)_0%,rgba(1,10,16,0.45)_42%,rgba(1,10,16,0.82)_100%)]"
-          aria-hidden
-        />
-      </div>
-
-      <div className="pointer-events-none absolute inset-0 z-10" aria-hidden>
-        <span className="absolute top-24 left-5 font-mono text-[0.65rem] tracking-wider text-white/40 md:left-8">
-          45.021° / −12.330°
-        </span>
-        <span className="absolute top-24 right-5 font-mono text-[0.65rem] tracking-wider text-white/40 md:right-8">
-          ALT.SYS // 01
-        </span>
-        <span className="absolute bottom-8 left-5 font-mono text-[0.65rem] tracking-wider text-white/35 md:left-8">
-          FRAME: PROCESS_EVAL
-        </span>
-        <span className="absolute right-5 bottom-8 font-mono text-[0.65rem] tracking-wider text-white/35 md:right-8">
-          SCAN: ACTIVE
-        </span>
-
-        <span className="absolute top-20 left-4 h-4 w-4 border-t border-l border-white/30 md:left-7" />
-        <span className="absolute top-20 right-4 h-4 w-4 border-t border-r border-white/30 md:right-7" />
-        <span className="absolute bottom-6 left-4 h-4 w-4 border-b border-l border-white/30 md:left-7" />
-        <span className="absolute right-4 bottom-6 h-4 w-4 border-r border-b border-white/30 md:right-7" />
-
-        <div className="absolute inset-x-0 top-0 h-full overflow-hidden">
-          <div className="animate-scan-line absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-blueprint to-transparent opacity-70 shadow-[0_0_12px_rgba(27,148,183,0.8)]" />
-        </div>
-      </div>
-
-      <div className="relative z-20 mx-auto flex min-h-[100svh] w-full max-w-[90rem] items-end justify-end px-5 pb-16 sm:px-8 md:items-center md:pb-0 lg:px-10">
-        <div className="glass-panel w-full max-w-xl p-7 sm:p-9 md:ml-auto md:max-w-lg lg:max-w-xl">
-          <HeroCopy />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HeroCopy() {
-  return (
-    <div className="flex max-w-xl flex-col items-start text-left">
-      <p className="font-mono text-xs font-medium tracking-[0.2em] text-blueprint uppercase">
-        CHEMIFOR
-      </p>
-
-      <h1 className="mt-4 text-3xl leading-[1.1] font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-        Applied Chemistry
-        <br />
-        &amp; Engineering
-      </h1>
-
-      <p className="mt-5 font-mono text-xs leading-relaxed tracking-wide text-white/70 sm:text-sm">
-        For Chemical Safety · Environmental Protection · Sustainability · Process
-        Excellence
-      </p>
-
-      <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/55">
-        Helping engineering and manufacturing organizations improve chemical
-        safety, environmental protection, sustainability and manufacturing
-        performance through independent technical expertise and practical
-        engineering solutions.
-      </p>
-
-      <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center">
-        <Link
-          href="/technical-capabilities"
-          className="btn-trigger btn-trigger-primary"
-        >
-          Explore Technical Capabilities
-          <ArrowIcon />
-        </Link>
-        <Link href="/lets-connect" className="btn-trigger btn-trigger-ghost">
-          Let&apos;s Connect
-        </Link>
-      </div>
-    </div>
   );
 }
 

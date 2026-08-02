@@ -5,12 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { href: "/", label: "Home", code: "01" },
-  { href: "/who-we-are", label: "Who We Are", code: "02" },
+  { href: "/", label: "Home" },
+  { href: "/who-we-are", label: "Who We Are" },
   {
     href: "/technical-capabilities",
     label: "Technical Capabilities",
-    code: "03",
     children: [
       { href: "/technical-capabilities/process-design", label: "Process Design & Optimization" },
       { href: "/technical-capabilities/safety-ehs", label: "Safety, EHS & Sustainability" },
@@ -19,11 +18,10 @@ const navLinks = [
       { href: "/technical-capabilities/problem-solving", label: "Challenges & Problem Solving" },
     ],
   },
-  { href: "/industries", label: "Industries", code: "04" },
+  { href: "/industries", label: "Industries" },
   {
     href: "/knowledge-centre",
     label: "Knowledge Centre",
-    code: "05",
     children: [
       { href: "/knowledge-centre/articles", label: "Technical Articles" },
       { href: "/knowledge-centre/guides", label: "Technical Guides" },
@@ -31,7 +29,7 @@ const navLinks = [
       { href: "/knowledge-centre/tools", label: "Engineering Tools" },
     ],
   },
-  { href: "/why-chemifor", label: "Why CHEMIFOR", code: "06" },
+  { href: "/why-chemifor", label: "Why CHEMIFOR" },
 ];
 
 export default function Header() {
@@ -68,27 +66,25 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const solid = scrolled || open;
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid
-          ? "border-b border-white/10 bg-navy-obsidian/90 text-white backdrop-blur-md"
-          : "border-b border-white/10 bg-transparent text-white"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 text-white transition-[background-color,box-shadow] duration-300 ${
+        scrolled || open
+          ? "bg-navy-obsidian/95 shadow-[0_8px_24px_rgba(1,10,16,0.35)] backdrop-blur-md"
+          : "bg-navy-obsidian/88 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" className="group relative z-10 flex items-center gap-3">
-          <span className="grid h-8 w-8 place-items-center border border-safety-lime/40 bg-safety-lime text-navy-obsidian transition-shadow group-hover:shadow-[0_0_16px_rgba(123,162,42,0.45)]">
-            <span className="font-mono text-xs font-bold tracking-tight">C</span>
+      <div className="mx-auto flex h-[4.25rem] max-w-[90rem] items-center justify-between gap-3 px-5 md:px-8">
+        <Link href="/" className="group relative z-10 flex shrink-0 items-center gap-2.5">
+          <span className="grid h-9 w-9 place-items-center border border-safety-lime/40 bg-safety-lime text-navy-obsidian transition-shadow group-hover:shadow-[0_0_16px_rgba(123,162,42,0.45)]">
+            <span className="font-mono text-sm font-bold tracking-tight">C</span>
           </span>
-          <span className="text-sm font-semibold tracking-[0.12em] text-white">
+          <span className="text-base font-semibold tracking-[0.12em] text-white">
             CHEMIFOR
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 xl:flex">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
           {navLinks.map((link) =>
             link.children ? (
               <div
@@ -99,17 +95,16 @@ export default function Header() {
               >
                 <Link
                   href={link.href}
-                  className={`flex items-center gap-1.5 px-3 py-2 font-mono text-[0.7rem] tracking-[0.08em] uppercase transition-colors ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-[0.9375rem] font-medium tracking-tight transition-colors xl:px-3 ${
                     isActive(link.href)
                       ? "text-safety-lime"
-                      : "text-white/65 hover:text-white"
+                      : "text-white/90 hover:text-white"
                   }`}
                 >
-                  <span className="text-white/30">{link.code}</span>
                   {link.label}
                   <svg
                     viewBox="0 0 12 12"
-                    className={`h-2.5 w-2.5 transition-transform ${
+                    className={`h-3 w-3 shrink-0 transition-transform ${
                       openDropdown === link.href ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -132,15 +127,12 @@ export default function Header() {
                   }`}
                 >
                   <div className="rounded-module border border-white/10 bg-navy-instrument p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                    {link.children.map((child, i) => (
+                    {link.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="flex items-center gap-2 rounded-module px-3 py-2.5 font-mono text-[0.7rem] tracking-wide text-white/65 transition-colors hover:bg-white/5 hover:text-safety-lime"
+                        className="block rounded-module px-3 py-2.5 text-[0.9375rem] text-white/75 transition-colors hover:bg-white/5 hover:text-safety-lime"
                       >
-                        <span className="text-blueprint/70">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
                         {child.label}
                       </Link>
                     ))}
@@ -151,31 +143,22 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-1.5 px-3 py-2 font-mono text-[0.7rem] tracking-[0.08em] uppercase transition-colors ${
+                className={`whitespace-nowrap px-2.5 py-2 text-[0.9375rem] font-medium tracking-tight transition-colors xl:px-3 ${
                   isActive(link.href)
                     ? "text-safety-lime"
-                    : "text-white/65 hover:text-white"
+                    : "text-white/90 hover:text-white"
                 }`}
               >
-                <span className="text-white/30">{link.code}</span>
                 {link.label}
               </Link>
             )
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/lets-connect"
-            className="btn-trigger btn-trigger-primary hidden sm:inline-flex"
-          >
-            Let&apos;s Connect
-            <ArrowIcon />
-          </Link>
-
+        <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center border border-white/20 xl:hidden"
+            className="grid h-9 w-9 place-items-center border border-white/20 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -202,7 +185,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`border-t border-white/10 bg-navy-obsidian xl:hidden ${
+        className={`border-t border-white/10 bg-navy-obsidian lg:hidden ${
           open ? "block" : "hidden"
         }`}
       >
@@ -211,22 +194,18 @@ export default function Header() {
             <div key={link.href}>
               <Link
                 href={link.href}
-                className={`flex items-center gap-2 px-3 py-3 font-mono text-xs tracking-[0.1em] uppercase ${
+                className={`block px-3 py-3 text-base font-medium ${
                   isActive(link.href) ? "text-safety-lime" : "text-white/85"
                 }`}
               >
-                <span className="text-white/30">{link.code}</span>
                 {link.label}
               </Link>
-              {link.children?.map((child, i) => (
+              {link.children?.map((child) => (
                 <Link
                   key={child.href}
                   href={child.href}
-                  className="ml-6 flex items-center gap-2 px-3 py-2 font-mono text-[0.7rem] text-white/50 hover:text-safety-lime"
+                  className="ml-4 block px-3 py-2 text-[0.9375rem] text-white/55 hover:text-safety-lime"
                 >
-                  <span className="text-blueprint/60">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   {child.label}
                 </Link>
               ))}

@@ -1,10 +1,12 @@
-import PlaceholderPage from "@/components/PlaceholderPage";
+import CapabilityPage from "@/components/CapabilityPage";
+import { productDevelopment } from "@/lib/capabilities/content";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Product Development & Technical Support",
+  description: productDevelopment.intro[0],
 };
 
 export default function Page() {
-  return <PlaceholderPage title="Product Development & Technical Support" />;
+  return <CapabilityPage content={productDevelopment} />;
 }
