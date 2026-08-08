@@ -2,33 +2,7 @@ import Link from "next/link";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import ProcessPipeline from "@/components/ProcessPipeline";
 import RevealOnScroll from "@/components/RevealOnScroll";
-
-const reasons = [
-  {
-    title: "Engineering Chemistry",
-    body: "Applying chemical engineering principles to solve complex manufacturing challenges.",
-  },
-  {
-    title: "Independent Technical Expertise",
-    body: "Recommendations based on technical suitability and engineering principles — not product promotion.",
-  },
-  {
-    title: "Chemical Safety",
-    body: "Helping organizations improve workplace safety through better chemical selection and application.",
-  },
-  {
-    title: "Environmental Protection",
-    body: "Supporting responsible manufacturing through environmentally conscious engineering solutions.",
-  },
-  {
-    title: "Sustainable Manufacturing",
-    body: "Improving manufacturing performance while reducing environmental impact.",
-  },
-  {
-    title: "Practical Manufacturing Experience",
-    body: "Nearly three decades of practical experience across diverse engineering and manufacturing industries.",
-  },
-];
+import WhyChoosePanel from "@/components/WhyChoosePanel";
 
 const capabilities = [
   {
@@ -86,9 +60,7 @@ export default function Home() {
       <RevealOnScroll>
         <ManufacturingChange />
       </RevealOnScroll>
-      <RevealOnScroll>
-        <WhyChoose />
-      </RevealOnScroll>
+      <WhyChoosePanel />
       <Capabilities />
       <RevealOnScroll>
         <Industries />
@@ -107,7 +79,7 @@ function ManufacturingChange() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-8">
         <div>
           <p className="module-label text-blueprint">The Shift</p>
-          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl md:text-4xl">
             Manufacturing is changing.{" "}
             <span className="text-navy">Chemistry must change too.</span>
           </h2>
@@ -155,53 +127,6 @@ function ManufacturingChange() {
   );
 }
 
-function WhyChoose() {
-  return (
-    <section className="bg-navy-instrument py-20 text-white md:py-28">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="max-w-3xl">
-          <p className="module-label text-safety-lime">Why CHEMIFOR</p>
-          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-5xl">
-            Why engineering &amp; manufacturing companies choose CHEMIFOR
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/65">
-            Every engineering and manufacturing organization faces unique
-            technical challenges. CHEMIFOR combines engineering knowledge,
-            chemical expertise and practical manufacturing experience to develop
-            technically sound, safer and more sustainable solutions.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-px overflow-hidden rounded-module border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map((item, index) => (
-            <div
-              key={item.title}
-              className="group relative bg-navy-instrument p-6 transition-colors hover:bg-navy-mid md:p-7"
-            >
-              <span className="module-label text-blueprint/80">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 text-lg font-semibold tracking-tight">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/55">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10">
-          <Link href="/why-chemifor" className="btn-trigger btn-trigger-primary">
-            Why CHEMIFOR
-            <ArrowIcon />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Capabilities() {
   return (
     <section className="relative overflow-hidden bg-surface py-20 md:py-28">
@@ -209,7 +134,7 @@ function Capabilities() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="module-label text-blueprint">Technical Capabilities</p>
-            <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+            <h2 className="mt-4 text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl md:text-4xl">
               Engineering expertise across the complete lifecycle of industrial
               process chemicals.
             </h2>
@@ -265,7 +190,7 @@ function Industries() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="max-w-3xl">
           <p className="module-label text-safety-lime">Industries We Serve</p>
-          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-2xl leading-tight font-semibold tracking-tight sm:text-3xl md:text-4xl">
             Where industrial process chemicals shape performance
           </h2>
           <p className="mt-5 text-base leading-relaxed text-white/60">

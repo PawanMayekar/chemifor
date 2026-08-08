@@ -286,6 +286,78 @@ h4 {
   animation: capability-panel 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes why-focus-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.why-focus-title,
+.why-focus-body {
+  animation: why-focus-swap 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.why-focus-body {
+  animation-delay: 0.05s;
+}
+
+.why-orbit-ring {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--blueprint-cyan) 18%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.why-orbit-ring-a {
+  width: min(92%, 34rem);
+  aspect-ratio: 1;
+  animation: why-orbit-spin 48s linear infinite;
+  border-style: dashed;
+}
+
+.why-orbit-ring-b {
+  width: min(78%, 28rem);
+  aspect-ratio: 1;
+  border-color: color-mix(in srgb, var(--safety-lime) 14%, transparent);
+  animation: why-orbit-spin 36s linear infinite reverse;
+}
+
+.why-dash-spin {
+  transform-origin: 50px 50px;
+  animation: why-orbit-spin-svg 60s linear infinite;
+}
+
+.why-bond-pulse {
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--safety-lime) 60%, transparent));
+}
+
+.why-energy-dot {
+  filter: drop-shadow(0 0 3px var(--safety-lime));
+}
+
+@keyframes why-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes why-orbit-spin-svg {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .reveal-on-scroll {
   opacity: 1;
   transform: translateY(0);
@@ -316,10 +388,22 @@ h4 {
   .animate-scan-line,
   .animate-pulse-glow,
   .animate-line-draw,
-  .animate-capability-panel {
+  .animate-capability-panel,
+  .why-focus-title,
+  .why-focus-body {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .why-orbit-ring-a,
+  .why-orbit-ring-b,
+  .why-dash-spin {
+    animation: none;
+  }
+
+  .why-energy-dot {
+    display: none;
   }
 
   .reveal-on-scroll,

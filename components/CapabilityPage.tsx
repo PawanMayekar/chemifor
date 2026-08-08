@@ -139,125 +139,78 @@ export default function CapabilityPage({
             </p>
           </div>
 
-          {/* Mobile service jump links */}
-          <div className="mt-6 lg:hidden">
-            <p className="text-xs font-semibold tracking-[0.12em] text-ink/40 uppercase">
-              Jump to service
-            </p>
-            <ol className="mt-3 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {content.services.map((service, index) => (
-                <li key={service.title} className="shrink-0">
-                  <a
-                    href={`#${serviceId(service.title, index)}`}
-                    className="inline-flex items-center gap-2 rounded-module border border-ink/10 bg-white px-3 py-2 text-sm text-ink/70"
-                  >
-                    <span className="font-mono text-[0.7rem] text-blueprint">
+          <div className="mt-8 space-y-6 md:mt-12 md:space-y-10">
+            {content.services.map((service, index) => (
+              <article
+                key={service.title}
+                id={serviceId(service.title, index)}
+                className="scroll-mt-40 overflow-hidden rounded-module border border-ink/10 bg-white shadow-[0_12px_40px_rgba(2,20,33,0.04)]"
+              >
+                <div className="flex flex-col sm:flex-row">
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-b border-ink/8 bg-navy px-5 py-4 sm:w-28 sm:flex-col sm:justify-center sm:border-r sm:border-b-0 sm:px-4 sm:py-8">
+                    <span className="text-[0.65rem] tracking-[0.16em] text-white/45 uppercase">
+                      Service
+                    </span>
+                    <span className="font-mono text-3xl font-semibold tracking-tight text-safety-lime sm:text-4xl">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="max-w-[10rem] truncate">{service.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
+                  </div>
 
-          <div className="mt-8 grid gap-12 md:mt-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
-            <aside className="hidden lg:block">
-              <div className="sticky top-[8.75rem]">
-                <p className="text-xs font-semibold tracking-[0.12em] text-ink/40 uppercase">
-                  On this page
-                </p>
-                <ol className="mt-4 space-y-0.5">
-                  {content.services.map((service, index) => (
-                    <li key={service.title}>
-                      <a
-                        href={`#${serviceId(service.title, index)}`}
-                        className="group flex items-start gap-3 rounded-module px-2 py-2.5 text-sm leading-snug text-ink/55 transition-colors hover:bg-white hover:text-navy"
-                      >
-                        <span className="mt-0.5 font-mono text-[0.7rem] text-blueprint group-hover:text-safety-lime">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        {service.title}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </aside>
+                  <div className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
+                    <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl md:text-[1.75rem]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 text-sm font-medium text-blueprint md:text-base lg:text-lg">
+                      {service.tagline}
+                    </p>
 
-            <div className="space-y-6 md:space-y-10">
-              {content.services.map((service, index) => (
-                <article
-                  key={service.title}
-                  id={serviceId(service.title, index)}
-                  className="scroll-mt-40 overflow-hidden rounded-module border border-ink/10 bg-white shadow-[0_12px_40px_rgba(2,20,33,0.04)]"
-                >
-                  <div className="flex flex-col sm:flex-row">
-                    <div className="flex shrink-0 items-center justify-between gap-4 border-b border-ink/8 bg-navy px-5 py-4 sm:w-28 sm:flex-col sm:justify-center sm:border-r sm:border-b-0 sm:px-4 sm:py-8">
-                      <span className="text-[0.65rem] tracking-[0.16em] text-white/45 uppercase">
-                        Service
-                      </span>
-                      <span className="font-mono text-3xl font-semibold tracking-tight text-safety-lime sm:text-4xl">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                    <div className="mt-5 space-y-3 border-l-2 border-safety-lime/70 pl-4 text-sm leading-relaxed text-ink/65 md:text-base">
+                      {service.body.split("\n\n").map((para) => (
+                        <p key={para.slice(0, 48)}>{para}</p>
+                      ))}
                     </div>
 
-                    <div className="min-w-0 flex-1 p-5 md:p-8 lg:p-10">
-                      <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl md:text-[1.75rem]">
-                        {service.title}
-                      </h3>
-                      <p className="mt-3 text-sm font-medium text-blueprint md:text-base lg:text-lg">
-                        {service.tagline}
+                    <div className="mt-8">
+                      <p className="text-xs font-semibold tracking-[0.12em] text-ink/40 uppercase">
+                        Key Capabilities
                       </p>
-
-                      <div className="mt-5 space-y-3 border-l-2 border-safety-lime/70 pl-4 text-sm leading-relaxed text-ink/65 md:text-base">
-                        {service.body.split("\n\n").map((para) => (
-                          <p key={para.slice(0, 48)}>{para}</p>
+                      <ul className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-2.5">
+                        {service.capabilities.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 rounded-module bg-surface px-3.5 py-3 text-sm font-medium text-ink/80 sm:px-4 sm:py-3.5"
+                          >
+                            <span
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-safety-lime"
+                              aria-hidden
+                            />
+                            {item}
+                          </li>
                         ))}
-                      </div>
+                      </ul>
+                    </div>
 
-                      <div className="mt-8">
+                    {service.extra?.map((block) => (
+                      <div key={block.heading} className="mt-8">
                         <p className="text-xs font-semibold tracking-[0.12em] text-ink/40 uppercase">
-                          Key Capabilities
+                          {block.heading}
                         </p>
                         <ul className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-2.5">
-                          {service.capabilities.map((item) => (
+                          {block.items.map((item) => (
                             <li
                               key={item}
-                              className="flex items-start gap-3 rounded-module bg-surface px-3.5 py-3 text-sm font-medium text-ink/80 sm:px-4 sm:py-3.5"
+                              className="rounded-module border border-ink/8 bg-surface/70 px-3.5 py-3 text-sm text-ink/70 sm:px-4 sm:py-3.5"
                             >
-                              <span
-                                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-safety-lime"
-                                aria-hidden
-                              />
                               {item}
                             </li>
                           ))}
                         </ul>
                       </div>
-
-                      {service.extra?.map((block) => (
-                        <div key={block.heading} className="mt-8">
-                          <p className="text-xs font-semibold tracking-[0.12em] text-ink/40 uppercase">
-                            {block.heading}
-                          </p>
-                          <ul className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-2.5">
-                            {block.items.map((item) => (
-                              <li
-                                key={item}
-                                className="rounded-module border border-ink/8 bg-surface/70 px-3.5 py-3 text-sm text-ink/70 sm:px-4 sm:py-3.5"
-                              >
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
+                    ))}
                   </div>
-                </article>
-              ))}
-            </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -162,7 +162,7 @@ export default function ProcessPipeline() {
             />
             <div
               ref={pulseRef}
-              className="absolute top-0 left-1/2 h-4 w-4 rounded-full border-2 border-surface bg-safety-lime shadow-[0_0_16px_rgba(123,162,42,0.65)] will-change-transform"
+              className="absolute top-0 left-1/2 h-4 w-4 rounded-full border-2 border-surface bg-blueprint shadow-[0_0_16px_rgba(27,148,183,0.7)] will-change-transform"
               style={{ transform: "translate3d(-50%, -8px, 0)" }}
             />
           </div>
@@ -183,9 +183,9 @@ export default function ProcessPipeline() {
                   <span
                     className={`absolute top-8 left-5 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 transition-all duration-200 md:left-1/2 ${
                       current
-                        ? "scale-125 border-safety-lime bg-safety-lime shadow-[0_0_14px_rgba(123,162,42,0.55)]"
+                        ? "scale-125 border-blueprint bg-blueprint shadow-[0_0_16px_rgba(27,148,183,0.65)] ring-4 ring-blueprint/25"
                         : active
-                          ? "border-blueprint bg-blueprint"
+                          ? "border-navy-mid bg-navy-mid"
                           : "border-steel-pipe/35 bg-surface"
                     }`}
                     aria-hidden
@@ -201,7 +201,7 @@ export default function ProcessPipeline() {
                   <article
                     className={`ml-12 w-full max-w-xl overflow-hidden rounded-module border bg-white transition-all duration-200 md:ml-0 md:w-[calc(50%-2.75rem)] ${
                       current
-                        ? "border-blueprint/45 shadow-[inset_3px_0_0_0_var(--safety-lime),0_12px_28px_rgba(2,20,33,0.06)]"
+                        ? "border-blueprint/55 shadow-[inset_3px_0_0_0_var(--blueprint-cyan),0_12px_28px_rgba(27,148,183,0.12)]"
                         : active
                           ? "border-ink/12 shadow-[0_8px_20px_rgba(2,20,33,0.04)]"
                           : "border-ink/8 opacity-70"
@@ -211,9 +211,9 @@ export default function ProcessPipeline() {
                       <div
                         className={`hidden w-20 shrink-0 flex-col items-center justify-center border-r sm:flex ${
                           current
-                            ? "border-blueprint/20 bg-safety-lime/10 text-safety-lime"
+                            ? "border-blueprint/25 bg-blueprint/10 text-blueprint"
                             : active
-                              ? "border-ink/8 bg-surface text-blueprint"
+                              ? "border-ink/8 bg-surface text-navy-mid"
                               : "border-ink/8 bg-surface/60 text-ink/30"
                         }`}
                       >
@@ -232,9 +232,9 @@ export default function ProcessPipeline() {
                               <span
                                 className={`font-mono text-sm font-semibold ${
                                   current
-                                    ? "text-safety-lime"
+                                    ? "text-blueprint"
                                     : active
-                                      ? "text-blueprint"
+                                      ? "text-navy-mid"
                                       : "text-ink/30"
                                 }`}
                               >
@@ -256,9 +256,9 @@ export default function ProcessPipeline() {
                             index={index}
                             className={`mt-1 h-8 w-8 shrink-0 ${
                               current
-                                ? "text-safety-lime"
+                                ? "text-blueprint"
                                 : active
-                                  ? "text-blueprint"
+                                  ? "text-navy-mid"
                                   : "text-ink/25"
                             }`}
                           />
