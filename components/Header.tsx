@@ -20,6 +20,7 @@ const navLinks = [
   },
   { href: "/industries", label: "Industries" },
   { href: "/why-chemifor", label: "Why CHEMIFOR" },
+  { href: "/lets-connect", label: "Let's Connect" },
 ];
 
 export default function Header() {
