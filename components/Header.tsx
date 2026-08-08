@@ -19,16 +19,6 @@ const navLinks = [
     ],
   },
   { href: "/industries", label: "Industries" },
-  {
-    href: "/knowledge-centre",
-    label: "Knowledge Centre",
-    children: [
-      { href: "/knowledge-centre/articles", label: "Technical Articles" },
-      { href: "/knowledge-centre/guides", label: "Technical Guides" },
-      { href: "/knowledge-centre/case-studies", label: "Case Studies" },
-      { href: "/knowledge-centre/tools", label: "Engineering Tools" },
-    ],
-  },
   { href: "/why-chemifor", label: "Why CHEMIFOR" },
 ];
 
@@ -211,29 +201,8 @@ export default function Header() {
               ))}
             </div>
           ))}
-          <Link
-            href="/lets-connect"
-            className="btn-trigger btn-trigger-primary mt-3 w-full"
-          >
-            Let&apos;s Connect
-            <ArrowIcon />
-          </Link>
         </nav>
       </div>
     </header>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" aria-hidden>
-      <path
-        d="M3 8h10M9 4l4 4-4 4"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

@@ -51,10 +51,10 @@ export default function Footer() {
             <li>Address: XYZ</li>
             <li>
               <a
-                href="mailto:technical@chemifor.com"
+                href="mailto:info@chemifor.com"
                 className="transition-colors hover:text-safety-lime"
               >
-                technical@chemifor.com
+                info@chemifor.com
               </a>
             </li>
             <li>
